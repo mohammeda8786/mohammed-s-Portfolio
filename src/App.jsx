@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import HeroParticleMorph from './HeroParticleMorph'
 import {
   ArrowRight,
   Award,
@@ -23,6 +24,45 @@ const links = {
   leetcode: 'https://leetcode.com/u/Mohammed8786/',
   email: 'mohammeda.ei23@bitsathy.ac.in',
 }
+
+const certifications = [
+  {
+    code: 'CSA',
+    label: 'ServiceNow Certified',
+    title: 'System Administrator',
+    url: 'https://drive.google.com/file/d/1eJMP_A2aj8b2bRe_MyTWJ6gEGR8kt8YP/view?usp=sharing',
+  },
+  {
+    code: 'CAD',
+    label: 'ServiceNow Certified',
+    title: 'Application Developer',
+    url: 'https://drive.google.com/file/d/1j_DBe8E5_NgWf1WG4Dclitf_Uy9ZFfIs/view?usp=sharing',
+  },
+  {
+    code: 'GenAI',
+    label: 'Oracle Cloud Infrastructure 2025 Certified',
+    title: 'Generative AI Professional',
+    url: 'https://drive.google.com/file/d/1DnBSeFPC9k4jyp_EA4YFB971LEueUlXz/view?usp=sharing',
+  },
+  {
+    code: 'AI',
+    label: 'Oracle Cloud Infrastructure 2025 Certified',
+    title: 'AI Foundations Associate',
+    url: 'https://drive.google.com/file/d/1aa9HaKdPfutcdgBg2sPt8AktIFG7rjVK/view',
+  },
+  {
+    code: 'CCNA',
+    label: 'Cisco',
+    title: 'Networking',
+    url: 'https://drive.google.com/file/d/15uRAcpElv885mjNcKHE5ZfwYkNIHmczi/view?usp=sharing',
+  },
+  {
+    code: 'Cyber',
+    label: 'Cisco',
+    title: 'Introduction to CyberSecurity',
+    url: 'https://drive.google.com/file/d/1PkrKangkHcWr3j7Ef97b8J_GhG12n9wN/view?usp=sharing',
+  },
+]
 
 const navItems = ['Home', 'About', 'Skills', 'Projects', 'Certifications', 'Contact']
 
@@ -207,7 +247,6 @@ function App() {
   const [activeProject, setActiveProject] = useState(null)
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
-
   useEffect(() => {
     document.title = 'Mohammed A | AI Engineer & Software Developer'
   }, [])
@@ -230,7 +269,7 @@ function App() {
     <div className="site-shell" id="top">
       <nav className="navbar" aria-label="Main navigation">
         <button className="brand" onClick={() => scrollTo('Home')} aria-label="Go to home">
-          <span>MA</span><i />
+          <img src="/images/ma-monogram.png" alt="Mohammed A monogram" />
         </button>
         <div className="nav-links desktop-nav">
           {navItems.map((item) => (
@@ -270,43 +309,7 @@ function App() {
               </div>
             </motion.div>
 
-            <motion.div className="hero-visual" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.15 }}>
-              <div className="visual-grid" />
-              <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-              <div className="holo-scene" aria-hidden="true">
-                <div className="holo-sphere">
-                  <i className="sphere-ring sphere-ring-one" />
-                  <i className="sphere-ring sphere-ring-two" />
-                  <i className="sphere-ring sphere-ring-three" />
-                </div>
-                <div className="holo-cube">
-                  <i className="cube-face cube-front" />
-                  <i className="cube-face cube-back" />
-                  <i className="cube-face cube-left" />
-                  <i className="cube-face cube-right" />
-                  <i className="cube-face cube-top" />
-                  <i className="cube-face cube-bottom" />
-                </div>
-                <span className="holo-spark spark-one" />
-                <span className="holo-spark spark-two" />
-              </div>
-              <div className="code-window">
-                <div className="window-bar"><i /><i /><i /><span>intelligence.py</span></div>
-                <div className="code-body">
-                  <p><b>01</b><span className="pink">class</span> <span className="cyan">Developer</span>:</p>
-                  <p><b>02</b>&nbsp;&nbsp;<span className="pink">def</span> <span className="yellow">__init__</span>(<span className="cyan">self</span>):</p>
-                  <p><b>03</b>&nbsp;&nbsp;&nbsp;&nbsp;self.name = <span className="green">&quot;Mohammed&quot;</span></p>
-                  <p><b>04</b>&nbsp;&nbsp;&nbsp;&nbsp;self.focus = [</p>
-                  <p><b>05</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="green">&quot;AI Engineering&quot;</span>,</p>
-                  <p><b>06</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="green">&quot;Full-Stack&quot;</span></p>
-                  <p><b>07</b>&nbsp;&nbsp;&nbsp;&nbsp;]</p>
-                  <p><b>08</b>&nbsp;&nbsp;&nbsp;&nbsp;self.build = <span className="cyan">True</span></p>
-                </div>
-              </div>
-              <div className="floating-chip chip-one"><Braces size={15} /> RAG Systems</div>
-              <div className="floating-chip chip-two"><ShieldCheck size={15} /> Secure APIs</div>
-              <div className="floating-chip chip-three"><Terminal size={15} /> Full Stack</div>
-            </motion.div>
+            <HeroParticleMorph />
           </div>
         </section>
 
@@ -380,15 +383,12 @@ function App() {
           <div className="container certifications-grid">
             <SectionHeading eyebrow="04 / CREDENTIALS" title="Industry-certified foundations." />
             <div className="cert-list">
-              {[
-                ['CSA', 'ServiceNow Certified', 'System Administrator'],
-                ['CAD', 'ServiceNow Certified', 'Application Developer'],
-              ].map(([code, label, title]) => (
-                <motion.article className="cert-card" key={code} initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
+              {certifications.map(({ code, label, title, url }, index) => (
+                <motion.a className="cert-card" key={code} href={url} target="_blank" rel="noopener noreferrer" aria-label={`View ${label} ${title} certificate`} initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.06 }}>
                   <div className="cert-badge"><Award size={26} /><span>{code}</span></div>
                   <div><p>{label}</p><h3>{title}</h3></div>
-                  <Check className="cert-check" size={18} />
-                </motion.article>
+                  <span className="cert-card-action">View certificate <ExternalLink size={14} /></span>
+                </motion.a>
               ))}
             </div>
           </div>
@@ -424,7 +424,7 @@ function App() {
 
       <footer>
         <div className="container footer-inner">
-          <button className="brand footer-brand" onClick={() => scrollTo('Home')}><span>MA</span><i /></button>
+          <button className="brand footer-brand" onClick={() => scrollTo('Home')} aria-label="Go to home"><img src="/images/ma-monogram.png" alt="" /></button>
           <p>© {new Date().getFullYear()} Mohammed A. Built with intent.</p>
           <button className="back-top" onClick={() => scrollTo('Home')}>Back to top <ArrowRight size={14} /></button>
         </div>
