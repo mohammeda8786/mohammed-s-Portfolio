@@ -28,9 +28,6 @@ function QuoteLoadingFallback() {
 }
 
 export default function HeroParticleMorph() {
-  const [isMobile, setIsMobile] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 700px)').matches,
-  )
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
@@ -39,17 +36,13 @@ export default function HeroParticleMorph() {
   const handleComplete = useCallback(() => setSignatureVisible(true), [])
   const handleSceneReady = useCallback(() => setShowQuoteOverlay(true), [])
   const handleParticlesBegin = useCallback(() => setShowQuoteOverlay(false), [])
-  const useStaticFallback = isMobile || prefersReducedMotion
+  const useStaticFallback = prefersReducedMotion
 
   useEffect(() => {
-    const viewportQuery = window.matchMedia('(max-width: 700px)')
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const handleViewportChange = (event) => setIsMobile(event.matches)
     const handleMotionChange = (event) => setPrefersReducedMotion(event.matches)
-    viewportQuery.addEventListener('change', handleViewportChange)
     motionQuery.addEventListener('change', handleMotionChange)
     return () => {
-      viewportQuery.removeEventListener('change', handleViewportChange)
       motionQuery.removeEventListener('change', handleMotionChange)
     }
   }, [])
